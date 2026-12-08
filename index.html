@@ -1,0 +1,2157 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>볼케이노맵 소재 선정 실전 가이드 (2026-12-08)</title>
+<style>
+  :root {
+    --bg: #f6f8fb;
+    --surface: #ffffff;
+    --surface-subtle: #f1f5f9;
+    --surface-hover: #f8fafc;
+    --border: #e2e8f0;
+    --border-strong: #cbd5e1;
+    --text: #0f172a;
+    --text-secondary: #475569;
+    --text-muted: #64748b;
+
+    /* Shorts Accent (Coral / Rose) */
+    --shorts: #e11d48;
+    --shorts-mid: #f43f5e;
+    --shorts-soft: #fff1f2;
+    --shorts-border: #fecdd3;
+    --shorts-text: #be123c;
+
+    /* Longform Accent (Indigo / Blue) */
+    --long: #2563eb;
+    --long-mid: #4f46e5;
+    --long-soft: #eff6ff;
+    --long-border: #bfdbfe;
+    --long-text: #1d4ed8;
+
+    /* Semantic */
+    --green: #059669;
+    --green-soft: #ecfdf5;
+    --green-border: #a7f3d0;
+    --green-text: #047857;
+    --amber: #d97706;
+    --amber-soft: #fffbeb;
+    --amber-border: #fde68a;
+    --amber-text: #b45309;
+    --purple: #7c3aed;
+    --purple-soft: #f5f3ff;
+    --purple-border: #ddd6fe;
+    --purple-text: #6d28d9;
+    --gray-badge-bg: #f1f5f9;
+    --gray-badge-border: #cbd5e1;
+    --gray-badge-text: #475569;
+
+    --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+    --shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+    --shadow-lg: 0 14px 36px rgba(15, 23, 42, 0.12);
+    --radius: 16px;
+    --radius-sm: 10px;
+    --nav-bg: rgba(255, 255, 255, 0.92);
+    --hero-grad: linear-gradient(135deg, #0f172a 0%, #1e293b 48%, #1e1b4b 100%);
+  }
+
+  [data-theme="dark"] {
+    --bg: #0b1120;
+    --surface: #111827;
+    --surface-subtle: #1e293b;
+    --surface-hover: #1a2438;
+    --border: #1f2937;
+    --border-strong: #334155;
+    --text: #f1f5f9;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+
+    --shorts: #fb7185;
+    --shorts-mid: #f43f5e;
+    --shorts-soft: rgba(225, 29, 72, 0.16);
+    --shorts-border: rgba(251, 113, 133, 0.34);
+    --shorts-text: #fda4af;
+
+    --long: #60a5fa;
+    --long-mid: #818cf8;
+    --long-soft: rgba(37, 99, 235, 0.17);
+    --long-border: rgba(96, 165, 250, 0.35);
+    --long-text: #93c5fd;
+
+    --green: #34d399;
+    --green-soft: rgba(16, 185, 129, 0.15);
+    --green-border: rgba(52, 211, 153, 0.34);
+    --green-text: #6ee7b7;
+    --amber: #fbbf24;
+    --amber-soft: rgba(245, 158, 11, 0.15);
+    --amber-border: rgba(251, 191, 36, 0.34);
+    --amber-text: #fcd34d;
+    --purple: #a78bfa;
+    --purple-soft: rgba(139, 92, 246, 0.16);
+    --purple-border: rgba(167, 139, 250, 0.34);
+    --purple-text: #c4b5fd;
+    --gray-badge-bg: rgba(148, 163, 184, 0.14);
+    --gray-badge-border: rgba(148, 163, 184, 0.3);
+    --gray-badge-text: #cbd5e1;
+
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+    --shadow: 0 6px 20px rgba(0, 0, 0, 0.42);
+    --shadow-lg: 0 14px 36px rgba(0, 0, 0, 0.55);
+    --nav-bg: rgba(17, 24, 39, 0.92);
+    --hero-grad: linear-gradient(135deg, #020617 0%, #0f172a 50%, #1e1b4b 100%);
+  }
+
+  * { box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 78px;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Pretendard Variable", "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 15.5px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  code {
+    font-family: "SF Mono", "JetBrains Mono", Menlo, Monaco, Consolas, monospace;
+    font-size: 0.86em;
+    background: var(--surface-subtle);
+    border: 1px solid var(--border);
+    padding: 0.12em 0.42em;
+    border-radius: 6px;
+    color: var(--long-text);
+    word-break: break-word;
+  }
+
+  /* Sticky Top Navigation */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--nav-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .topbar-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 800;
+    font-size: 15.5px;
+    color: var(--text);
+    text-decoration: none;
+    letter-spacing: -0.02em;
+  }
+
+  .brand-logo {
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    background: linear-gradient(135deg, #f43f5e, #4f46e5);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 16px;
+    box-shadow: 0 3px 10px rgba(79, 70, 229, 0.28);
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+
+  .nav-links a {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-decoration: none;
+    padding: 6px 10px;
+    border-radius: 8px;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+
+  .nav-links a:hover,
+  .nav-links a.active {
+    background: var(--surface-subtle);
+    color: var(--text);
+  }
+
+  .topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 13.5px;
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.12s ease, box-shadow 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .btn:hover {
+    background: var(--surface-subtle);
+    transform: translateY(-1px);
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, #e11d48, #f43f5e);
+    color: #fff;
+    border-color: transparent;
+    box-shadow: 0 4px 12px rgba(225, 29, 72, 0.28);
+  }
+
+  .btn-primary:hover {
+    background: linear-gradient(135deg, #be123c, #e11d48);
+    color: #fff;
+  }
+
+  .btn-blue {
+    background: linear-gradient(135deg, #2563eb, #4f46e5);
+    color: #fff;
+    border-color: transparent;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+  }
+
+  .btn-blue:hover {
+    background: linear-gradient(135deg, #1d4ed8, #4338ca);
+    color: #fff;
+  }
+
+  .btn-ghost-hero {
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+  }
+
+  .btn-ghost-hero:hover {
+    background: rgba(255, 255, 255, 0.2);
+    color: #fff;
+  }
+
+  .theme-toggle {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border-radius: 10px;
+    font-size: 16px;
+  }
+
+  /* Container */
+  .container {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 28px 20px 64px;
+  }
+
+  /* Hero */
+  .hero {
+    background: var(--hero-grad);
+    color: #f8fafc;
+    border-radius: 22px;
+    padding: 36px 34px 32px;
+    box-shadow: var(--shadow-lg);
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 30px;
+  }
+
+  .hero::before {
+    content: "";
+    position: absolute;
+    top: -90px;
+    right: -70px;
+    width: 320px;
+    height: 320px;
+    background: radial-gradient(circle, rgba(244, 63, 94, 0.28) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: "";
+    position: absolute;
+    bottom: -110px;
+    left: -60px;
+    width: 320px;
+    height: 320px;
+    background: radial-gradient(circle, rgba(59, 130, 246, 0.25) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+
+  .hero-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #e2e8f0;
+  }
+
+  .hero-pill.accent {
+    background: rgba(16, 185, 129, 0.22);
+    border-color: rgba(52, 211, 153, 0.45);
+    color: #6ee7b7;
+  }
+
+  .hero h1 {
+    margin: 0 0 10px;
+    font-size: clamp(24px, 3.4vw, 34px);
+    font-weight: 900;
+    line-height: 1.25;
+    letter-spacing: -0.03em;
+  }
+
+  .hero-lead {
+    margin: 0 0 24px;
+    max-width: 820px;
+    font-size: 15.5px;
+    color: #cbd5e1;
+    line-height: 1.68;
+  }
+
+  .hero-lead strong {
+    color: #ffffff;
+  }
+
+  .formula-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-bottom: 22px;
+  }
+
+  .formula-card {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 14px;
+    padding: 16px 18px;
+    backdrop-filter: blur(8px);
+  }
+
+  .formula-step {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    padding: 3px 9px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+
+  .formula-step.s1 { background: rgba(244, 63, 94, 0.25); color: #fda4af; }
+  .formula-step.s2 { background: rgba(16, 185, 129, 0.25); color: #6ee7b7; }
+  .formula-step.s3 { background: rgba(99, 102, 241, 0.28); color: #c7d2fe; }
+
+  .formula-card h3 {
+    margin: 0 0 5px;
+    font-size: 16px;
+    font-weight: 800;
+    color: #ffffff;
+  }
+
+  .formula-card p {
+    margin: 0;
+    font-size: 13.5px;
+    color: #cbd5e1;
+    line-height: 1.55;
+  }
+
+  .hero-cta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  /* Sections */
+  section.section {
+    margin-bottom: 36px;
+  }
+
+  .section-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+
+  .section-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+  }
+
+  .sec-num {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: var(--text);
+    color: var(--surface);
+    font-weight: 900;
+    font-size: 15px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .section-head h2 {
+    margin: 0;
+    font-size: 21px;
+    font-weight: 850;
+    letter-spacing: -0.025em;
+  }
+
+  .section-sub {
+    margin: 3px 0 0;
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+
+  /* Card Base */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  /* Section 1: 5 Tabs Filter + Grid */
+  .tab-filter-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+
+  .tab-chip {
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 700;
+    padding: 7px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .tab-chip:hover {
+    border-color: var(--border-strong);
+    color: var(--text);
+  }
+
+  .tab-chip.active {
+    background: var(--text);
+    color: var(--surface);
+    border-color: var(--text);
+  }
+
+  .map-tabs-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  .map-tab-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .map-tab-card:hover {
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow);
+  }
+
+  .map-tab-card.featured {
+    grid-column: 1 / -1;
+    border-left: 5px solid var(--shorts);
+  }
+
+  .map-tab-card.hidden {
+    display: none;
+  }
+
+  .map-tab-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .map-tab-title {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 17px;
+    font-weight: 850;
+    letter-spacing: -0.02em;
+  }
+
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    white-space: nowrap;
+  }
+
+  .tag-red { background: var(--shorts-soft); color: var(--shorts-text); border-color: var(--shorts-border); }
+  .tag-blue { background: var(--long-soft); color: var(--long-text); border-color: var(--long-border); }
+  .tag-green { background: var(--green-soft); color: var(--green-text); border-color: var(--green-border); }
+  .tag-amber { background: var(--amber-soft); color: var(--amber-text); border-color: var(--amber-border); }
+  .tag-purple { background: var(--purple-soft); color: var(--purple-text); border-color: var(--purple-border); }
+  .tag-gray { background: var(--gray-badge-bg); color: var(--gray-badge-text); border-color: var(--gray-badge-border); }
+
+  .point-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .point-list li {
+    position: relative;
+    padding-left: 18px;
+    font-size: 14.5px;
+    color: var(--text-secondary);
+  }
+
+  .point-list li::before {
+    content: "•";
+    position: absolute;
+    left: 4px;
+    top: 0;
+    font-weight: 900;
+    color: var(--long);
+  }
+
+  .point-list li strong {
+    color: var(--text);
+  }
+
+  .mini-callout {
+    background: var(--surface-subtle);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 10px 13px;
+    font-size: 13.5px;
+    color: var(--text-secondary);
+  }
+
+  .mini-callout.warn {
+    background: var(--amber-soft);
+    border-color: var(--amber-border);
+    color: var(--amber-text);
+  }
+
+  .mini-callout.good {
+    background: var(--green-soft);
+    border-color: var(--green-border);
+    color: var(--green-text);
+  }
+
+  /* Section 2: 4 Badges + Mindmap */
+  .badge-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+
+  .badge-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .badge-card.b-green { border-top: 4px solid var(--green); }
+  .badge-card.b-blue { border-top: 4px solid var(--long); }
+  .badge-card.b-gray { border-top: 4px solid var(--border-strong); }
+
+  .badge-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .badge-name {
+    font-size: 16px;
+    font-weight: 850;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .badge-metric {
+    font-size: 13px;
+    font-weight: 800;
+    padding: 3px 9px;
+    border-radius: 8px;
+  }
+
+  .badge-desc {
+    margin: 0;
+    font-size: 13.8px;
+    color: var(--text-secondary);
+    line-height: 1.55;
+  }
+
+  /* Mindmap visual box */
+  .mindmap-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+    box-shadow: var(--shadow-sm);
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 22px;
+    align-items: center;
+  }
+
+  .mindmap-diagram {
+    background: var(--surface-subtle);
+    border: 1px dashed var(--border-strong);
+    border-radius: 14px;
+    padding: 20px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .mm-center {
+    background: linear-gradient(135deg, #4f46e5, #7c3aed);
+    color: #fff;
+    font-weight: 850;
+    font-size: 14.5px;
+    padding: 14px 18px;
+    border-radius: 14px;
+    box-shadow: 0 6px 16px rgba(79, 70, 229, 0.28);
+    text-align: center;
+    min-width: 135px;
+  }
+
+  .mm-center span {
+    display: block;
+    font-size: 11.5px;
+    font-weight: 600;
+    opacity: 0.86;
+    margin-top: 2px;
+  }
+
+  .mm-arrow {
+    font-size: 20px;
+    color: var(--text-muted);
+    font-weight: 800;
+  }
+
+  .mm-branches {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    flex: 1;
+    min-width: 220px;
+  }
+
+  .mm-node {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .mm-node.pick {
+    background: var(--green-soft);
+    border-color: var(--green-border);
+    color: var(--green-text);
+    box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.14);
+  }
+
+  .mm-node.second {
+    background: var(--long-soft);
+    border-color: var(--long-border);
+    color: var(--long-text);
+  }
+
+  .mm-node.skip {
+    opacity: 0.72;
+    color: var(--text-muted);
+  }
+
+  .step-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .step-list li {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    font-size: 14.5px;
+    color: var(--text-secondary);
+  }
+
+  .step-badge {
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    background: var(--purple-soft);
+    color: var(--purple-text);
+    border: 1px solid var(--purple-border);
+    font-weight: 850;
+    font-size: 13px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  /* Section 3: Comparison Table */
+  .table-wrap {
+    overflow-x: auto;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    background: var(--surface);
+    box-shadow: var(--shadow-sm);
+  }
+
+  table.compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 680px;
+  }
+
+  .compare-table th,
+  .compare-table td {
+    padding: 15px 18px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+    font-size: 14.5px;
+  }
+
+  .compare-table tr:last-child td {
+    border-bottom: none;
+  }
+
+  .compare-table thead th {
+    font-size: 15px;
+    font-weight: 850;
+  }
+
+  .compare-table th.col-label {
+    width: 18%;
+    background: var(--surface-subtle);
+    color: var(--text);
+  }
+
+  .compare-table th.col-shorts {
+    width: 41%;
+    background: var(--shorts-soft);
+    color: var(--shorts-text);
+    border-left: 1px solid var(--shorts-border);
+  }
+
+  .compare-table th.col-long {
+    width: 41%;
+    background: var(--long-soft);
+    color: var(--long-text);
+    border-left: 1px solid var(--long-border);
+  }
+
+  .compare-table td.row-label {
+    font-weight: 800;
+    background: var(--surface-subtle);
+    color: var(--text);
+  }
+
+  .compare-table td.cell-shorts {
+    border-left: 1px solid var(--border);
+  }
+
+  .compare-table td.cell-long {
+    border-left: 1px solid var(--border);
+  }
+
+  /* Section 4: Jev 100-Point Calculator + Tips */
+  .jev-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 18px;
+    align-items: start;
+  }
+
+  .calc-row {
+    margin-bottom: 14px;
+  }
+
+  .calc-row-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 6px;
+  }
+
+  .calc-label {
+    font-size: 14.5px;
+    font-weight: 750;
+    color: var(--text);
+  }
+
+  .calc-hint {
+    font-size: 12.5px;
+    color: var(--text-muted);
+    font-weight: 500;
+    margin-left: 6px;
+  }
+
+  .calc-val {
+    font-size: 14px;
+    font-weight: 850;
+    color: var(--long-text);
+    min-width: 64px;
+    text-align: right;
+  }
+
+  input[type="range"] {
+    width: 100%;
+    accent-color: #2563eb;
+    cursor: pointer;
+    height: 6px;
+  }
+
+  .calc-name-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .calc-input {
+    flex: 1;
+    font-family: inherit;
+    font-size: 14px;
+    padding: 9px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg);
+    color: var(--text);
+  }
+
+  .calc-input:focus {
+    outline: 2px solid var(--long);
+    border-color: transparent;
+  }
+
+  .score-box {
+    background: var(--surface-subtle);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 18px;
+    margin-top: 14px;
+  }
+
+  .score-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .score-total {
+    font-size: 32px;
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+
+  .score-total span {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin-left: 3px;
+  }
+
+  .progress-track {
+    width: 100%;
+    height: 10px;
+    border-radius: 999px;
+    background: var(--border);
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #2563eb, #10b981);
+    transition: width 0.2s ease;
+  }
+
+  .cand-list {
+    margin-top: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .cand-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    font-size: 13.5px;
+  }
+
+  .cand-rank {
+    font-weight: 900;
+    color: var(--shorts);
+    min-width: 28px;
+  }
+
+  .cand-title {
+    flex: 1;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .cand-sub {
+    font-size: 12px;
+    color: var(--text-muted);
+    display: block;
+    font-weight: 500;
+  }
+
+  .cand-score {
+    font-weight: 900;
+    font-size: 15px;
+    color: var(--green-text);
+  }
+
+  .cand-del {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-size: 15px;
+    padding: 2px 6px;
+    border-radius: 6px;
+  }
+
+  .cand-del:hover {
+    background: var(--shorts-soft);
+    color: var(--shorts);
+  }
+
+  .tips-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .tip-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .tip-card h3 {
+    margin: 0 0 8px;
+    font-size: 15.5px;
+    font-weight: 850;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .tip-card p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.62;
+  }
+
+  /* Section 5: One-Click v1.2.0 Flow */
+  .flow-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  .flow-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow-sm);
+    position: relative;
+  }
+
+  .flow-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 850;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--long-soft);
+    color: var(--long-text);
+    border: 1px solid var(--long-border);
+    margin-bottom: 10px;
+  }
+
+  .flow-card h3 {
+    margin: 0 0 8px;
+    font-size: 16.5px;
+    font-weight: 850;
+  }
+
+  .flow-card p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.62;
+  }
+
+  .tabs-preview {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 12px;
+  }
+
+  .mini-tab {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 7px;
+    background: var(--surface-subtle);
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+  }
+
+  .launch-bar {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .launch-bar-text strong {
+    display: block;
+    font-size: 15.5px;
+    margin-bottom: 2px;
+  }
+
+  .launch-bar-text span {
+    font-size: 13.5px;
+    color: var(--text-muted);
+  }
+
+  .launch-bar-btns {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  /* Section 6: Interactive Checklist */
+  .checklist-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+
+  .check-progress-text {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--green-text);
+  }
+
+  .checklist-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-top: 14px;
+  }
+
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    padding: 13px 15px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--surface-subtle);
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+    user-select: none;
+  }
+
+  .check-item:hover {
+    border-color: var(--border-strong);
+  }
+
+  .check-item.checked {
+    background: var(--green-soft);
+    border-color: var(--green-border);
+  }
+
+  .check-item input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    margin-top: 2px;
+    accent-color: #059669;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .check-item-title {
+    font-size: 14.5px;
+    font-weight: 750;
+    color: var(--text);
+    display: block;
+  }
+
+  .check-item.checked .check-item-title {
+    color: var(--green-text);
+    text-decoration: line-through;
+  }
+
+  .check-item-sub {
+    font-size: 12.8px;
+    color: var(--text-muted);
+    display: block;
+    margin-top: 2px;
+  }
+
+  /* Footer */
+  footer {
+    margin-top: 42px;
+    padding-top: 22px;
+    border-top: 1px solid var(--border);
+    color: var(--text-muted);
+    font-size: 13px;
+  }
+
+  .ref-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .ref-pill {
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 8px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+  }
+
+  /* Responsive */
+  @media (max-width: 960px) {
+    .formula-grid,
+    .flow-grid,
+    .mindmap-panel,
+    .jev-grid {
+      grid-template-columns: 1fr;
+    }
+    .badge-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .map-tabs-grid,
+    .checklist-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .hero {
+      padding: 24px 18px;
+    }
+    .badge-grid {
+      grid-template-columns: 1fr;
+    }
+    .topbar-inner {
+      padding: 8px 14px;
+    }
+    .nav-links {
+      width: 100%;
+      order: 3;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .nav-links::-webkit-scrollbar { display: none; }
+    .nav-links a {
+      white-space: nowrap;
+      font-size: 12.5px;
+      padding: 5px 9px;
+      background: var(--surface-subtle);
+    }
+  }
+
+  @media print {
+    .topbar, .hero-cta, .tab-filter-bar, .launch-bar-btns { display: none !important; }
+    body { background: #fff; color: #000; }
+    .hero { background: #0f172a !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#top">
+      <span class="brand-logo">🌋</span>
+      <span>볼케이노맵 소재 선정 가이드</span>
+    </a>
+    <nav class="nav-links" aria-label="빠른 목차">
+      <a href="#sec-tabs">5개 탭 발굴</a>
+      <a href="#sec-badges">배지 · 마인드맵</a>
+      <a href="#sec-compare">쇼츠 vs 롱폼</a>
+      <a href="#sec-jev">제브 100점</a>
+      <a href="#sec-oneclick">원클릭 v1.2.0</a>
+      <a href="#sec-check">실전 체크</a>
+    </nav>
+    <div class="topbar-actions">
+      <a class="btn btn-primary" href="https://volcanoai.io/map" target="_blank" rel="noopener">볼케이노맵 ↗</a>
+      <button class="btn theme-toggle" id="themeToggle" type="button" title="다크/라이트 모드 전환" aria-label="테마 전환">🌙</button>
+    </div>
+  </div>
+</header>
+
+<main class="container" id="top">
+
+  <!-- HERO: 결론 요약 3단계 핵심 공식 -->
+  <section class="hero" aria-label="핵심 결론 요약">
+    <div class="hero-content">
+      <div class="hero-meta">
+        <span class="hero-pill accent">● 실전 기준 2026-12-08</span>
+        <span class="hero-pill">공식 30장 매뉴얼 + 원클릭 v1.2.0 연동</span>
+        <span class="hero-pill">오프라인 단일 HTML</span>
+      </div>
+      <h1>볼케이노맵에서 터지는 소재 고르는 3단계 공식</h1>
+      <p class="hero-lead">
+        볼케이노맵은 단순히 조회수 높은 영상을 따라 만드는 도구가 아닙니다.
+        <strong>지금 조회 속도가 치솟는 대상</strong>을 먼저 잡고 →
+        <strong>유튜브 경쟁이 비어 있는 각도</strong>만 골라 →
+        <strong>꼬꼬무 마인드맵 후속 키워드 + 원클릭 제작</strong>까지 한 번에 선점하는 실전 지도입니다.
+      </p>
+
+      <div class="formula-grid">
+        <div class="formula-card">
+          <span class="formula-step s1">STEP 1 · 추세 포착</span>
+          <h3>▲ 올라가는 중 먼저 확인</h3>
+          <p>최근 24시간 시간당 조회가 앞 48시간의 <strong>1.3배 이상</strong>인 급등 대상부터 봅니다. (▼ 꺾이는 중 0.6배↓는 패스)</p>
+        </div>
+        <div class="formula-card">
+          <span class="formula-step s2">STEP 2 · 진입 자리 선별</span>
+          <h3>🟢 빈집(3개↓) · 🔵 들어갈 만함(4~9개)</h3>
+          <p>유튜브에서 같은 각도를 직접 센 숫자 중 경쟁이 비어 있는 각도만 고릅니다. 붐빔(10개↑)은 과감히 넘깁니다.</p>
+        </div>
+        <div class="formula-card">
+          <span class="formula-step s3">STEP 3 · 파생 &amp; 원클릭</span>
+          <h3>꼬꼬무 마인드맵 + 원클릭 v1.2.0</h3>
+          <p>사람들이 이어서 찾는 후속 초록 칸을 선점하고, <code>[⚡ 쇼츠]</code> / <code>[🎬 롱폼]</code> 버튼으로 대시보드 제작 준비 화면에 바로 넘깁니다.</p>
+        </div>
+      </div>
+
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="https://volcanoai.io/map" target="_blank" rel="noopener">🌋 볼케이노맵 열기 (volcanoai.io/map) ↗</a>
+        <a class="btn btn-blue" href="http://127.0.0.1:8791/dashboard" target="_blank" rel="noopener">🚀 원클릭 작업 대시보드 열기 (:8791) ↗</a>
+        <a class="btn btn-ghost-hero" href="#sec-jev">🧮 제브 100점 계산기 바로가기</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 1: 5개 핵심 탭별 발굴 포인트 -->
+  <section class="section" id="sec-tabs">
+    <div class="section-head">
+      <div class="section-title-wrap">
+        <span class="sec-num">1</span>
+        <div>
+          <h2>볼케이노맵 5개 핵심 탭별 소재 발굴 포인트</h2>
+          <p class="section-sub">공식 매뉴얼(30장)과 실제 화면 DOM(<code>#tr</code> · <code>#dead</code> · <code>#kw</code> · <code>#short</code> · <code>#long</code>) 기준 핵심 필터와 읽는 법</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-filter-bar" role="tablist" aria-label="탭별 보기 필터">
+      <button class="tab-chip active" data-filter="all" type="button">전체 5개 탭 보기</button>
+      <button class="tab-chip" data-filter="tr" type="button">🔥 트래픽 지도 (#tr)</button>
+      <button class="tab-chip" data-filter="dead" type="button">💤 누운 영상 (#dead)</button>
+      <button class="tab-chip" data-filter="kw" type="button">📰 뉴스·검색 (#kw)</button>
+      <button class="tab-chip" data-filter="short" type="button">⚡ 쇼츠 (#short)</button>
+      <button class="tab-chip" data-filter="long" type="button">🎬 롱폼 (#long)</button>
+    </div>
+
+    <div class="map-tabs-grid" id="mapTabsGrid">
+      <!-- #tr -->
+      <article class="map-tab-card featured" data-tab="tr">
+        <div class="map-tab-header">
+          <div class="map-tab-title">
+            <span>🔥 트래픽 지도</span>
+            <code>#tr</code>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <span class="tag tag-red">매일 1순위 메인 화면</span>
+            <span class="tag tag-green">쇼츠·롱폼 공통 출발점</span>
+          </div>
+        </div>
+        <ul class="point-list">
+          <li><strong>상단 숫자 4칸으로 오늘 판세 파악:</strong> 오늘 트래픽 받는 대상 수 · 빈집 각도 수 · 이번 주 터진 영상 수(평소 3배↑) · 누운 영상 수.</li>
+          <li><strong>분야 탭 &amp; 추세 필터:</strong> 내 채널 분야(전체·밈·형식·인물·사건·작품 등)를 누르고, 추세는 반드시 <strong><code>▲ 올라가는 중</code></strong>(최근 24시간 시간당 조회가 앞 48시간의 <strong>1.3배 이상</strong>)부터 봅니다. (<code>막 올라옴</code>은 기록 없는 신규 급등, <code>▼ 꺾이는 중</code>은 0.6배 이하라 후순위)</li>
+          <li><strong>이번 주 먹힌 각도 공식:</strong> 숨은 이야기 · 반전 · 비교 · 대결 · 순위 · TOP 등 이번 주 시청자 반응이 큰 제목 틀을 눌러 그 공식이 먹힌 대상만 거릅니다.</li>
+          <li><strong>카드 읽는 법 5요소:</strong> <code>왜 지금</code>(뜨는 이유 한 줄) · <code>터진 영상 4개</code>(평소 N배) · <code>7일 그래프</code>(오른쪽 끝이 치솟을수록 지금 뜨는 중) · <strong><code>각도 6개</code>(빈집 우선 정렬)</strong> · <strong><code>꼬꼬무 마인드맵 펼치기</code></strong>.</li>
+        </ul>
+      </article>
+
+      <!-- #dead -->
+      <article class="map-tab-card" data-tab="dead">
+        <div class="map-tab-header">
+          <div class="map-tab-title">
+            <span>💤 누운 영상</span>
+            <code>#dead</code>
+          </div>
+          <span class="tag tag-purple">검증된 100만+ 리메이크</span>
+        </div>
+        <ul class="point-list">
+          <li><strong>선별 기준 3박자:</strong> 누적 조회수 <strong>100만 회 이상</strong>으로 재미가 검증됐지만, 올린 지 <strong>90일 이상</strong> 지났고, 현재 시간당 조회가 <strong>100회 이하</strong>로 조용해진 영상.</li>
+          <li><strong>정렬 &amp; 필터 활용:</strong> <code>전체 · 쇼츠 · 롱폼</code> 구분과 <code>누적 순 · 오래된 순 · 지금 시간당 순</code> 정렬로 보물창고 소재를 추립니다.</li>
+        </ul>
+        <div class="mini-callout good">
+          💡 <strong>리메이크 요령:</strong> 그대로 따라 만들지 말고 <strong>이번 주 먹힌 각도 공식</strong>(반전·비교·숨은 이야기)으로 관점을 비틀어 중복도를 낮춰 재제작합니다.
+        </div>
+      </article>
+
+      <!-- #kw -->
+      <article class="map-tab-card" data-tab="kw">
+        <div class="map-tab-header">
+          <div class="map-tab-title">
+            <span>📰 뉴스·검색 소재</span>
+            <code>#kw</code>
+          </div>
+          <span class="tag tag-amber">시의성 3연작 · 롱폼 제목</span>
+        </div>
+        <ul class="point-list">
+          <li><strong>상태 필터 4종:</strong> <code>빈집</code>(이번 주 관련 쇼츠 <strong>3개 이하</strong>) · <code>먼저 올리면 기회</code> · <code>터지는 중</code>(관련 쇼츠 1개 10만+) · <code>검증된 수요</code>(관련 영상 합 3만+).</li>
+          <li><strong>바로 쓰는 기획 카드:</strong> 6개 분야별로 바로 제작할 수 있는 <strong>쇼츠 3편 제목(①무슨 일 ②왜 ③지금은)</strong>과 롱폼감이면 <strong>하단 롱폼 제목</strong>까지 자동 제공됩니다.</li>
+        </ul>
+        <div class="mini-callout warn">
+          ⚠️ <strong><code>단정 금지 · 신고 주의</code> 배지:</strong> 확인된 1차 사실만 사용하고 추측성 단정·자극적 오보 표현은 절대 피합니다.
+        </div>
+      </article>
+
+      <!-- #short -->
+      <article class="map-tab-card" data-tab="short">
+        <div class="map-tab-header">
+          <div class="map-tab-title">
+            <span>⚡ 쇼츠</span>
+            <code>#short</code>
+          </div>
+          <span class="tag tag-red">평소 대비 3배+ 폭발</span>
+        </div>
+        <ul class="point-list">
+          <li><strong>수집 기준:</strong> 최근 <strong>8일 내</strong> 업로드 중 해당 채널 평소(최근 영상 조회수 중간값)의 <strong>3배 이상</strong> 터진 영상만 모았습니다.</li>
+          <li><strong>형식 필터 지원:</strong> 정보·지식, 랭킹, 직접 촬영, 짜깁기, 리액션, 썰 등 내 채널 포맷에 맞는 형식만 골라 봅니다.</li>
+          <li><strong>볼 순서:</strong> 단순 총조회수보다 <strong>‘평소 몇 배’ · ‘시간당 조회’ · ‘▲ 올라가는 중’</strong> 3가지를 최우선으로 확인합니다.</li>
+        </ul>
+      </article>
+
+      <!-- #long -->
+      <article class="map-tab-card" data-tab="long">
+        <div class="map-tab-header">
+          <div class="map-tab-title">
+            <span>🎬 롱폼</span>
+            <code>#long</code>
+          </div>
+          <span class="tag tag-blue">작은 채널 10만↓ 벤치마킹</span>
+        </div>
+        <ul class="point-list">
+          <li><strong>필수 세팅:</strong> <strong><code>작은 채널만</code>(구독 10만 이하) ON + <code>평소 대비 순</code></strong> 정렬로 켭니다.</li>
+          <li><strong>핵심 이유:</strong> 대형 채널의 구독자 빨이 아니라, 오직 <strong>소재와 기획의 힘으로 터진 롱폼</strong>만 정확히 걸러낼 수 있습니다.</li>
+          <li><strong>체크 수치:</strong> 평소 대비 <strong>3배↑</strong>(이상적 10~50배) · 시간당 조회(VPH) <strong>400↑</strong> 구간을 우선 검토합니다.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- SECTION 2: 진입 자리 4단계 판별 배지 & 꼬꼬무 마인드맵 -->
+  <section class="section" id="sec-badges">
+    <div class="section-head">
+      <div class="section-title-wrap">
+        <span class="sec-num">2</span>
+        <div>
+          <h2>진입 자리 4단계 판별 배지 &amp; 꼬꼬무 마인드맵 고르는 법</h2>
+          <p class="section-sub">각도 6개와 꼬꼬무 마인드맵 칸은 유튜브 실제 업로드·검색 수를 직접 세어 4단계로 표시합니다</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="badge-grid">
+      <div class="badge-card b-green">
+        <div class="badge-head">
+          <span class="badge-name">🟢 빈집</span>
+          <span class="badge-metric tag-green">3개 이하</span>
+        </div>
+        <span class="tag tag-green" style="width:fit-content;">1순위 즉시 진입</span>
+        <p class="badge-desc">경쟁 영상이 거의 없어 먼저 올리면 바로 자리가 납니다. 볼케이노맵에서 가장 먼저 노려야 할 골든 슬롯입니다.</p>
+      </div>
+
+      <div class="badge-card b-blue">
+        <div class="badge-head">
+          <span class="badge-name">🔵 들어갈 만함</span>
+          <span class="badge-metric tag-blue">4~9개</span>
+        </div>
+        <span class="tag tag-blue" style="width:fit-content;">2순위 각도 비틀기</span>
+        <p class="badge-desc">수요는 확실하지만 경쟁이 몇 편 있습니다. 기존 영상과 겹치지 않게 <strong>후킹·관점을 조금 비틀어</strong> 진입합니다.</p>
+      </div>
+
+      <div class="badge-card b-gray">
+        <div class="badge-head">
+          <span class="badge-name">⚪ 붐빔</span>
+          <span class="badge-metric tag-gray">10개 이상</span>
+        </div>
+        <span class="tag tag-gray" style="width:fit-content;">레드오션 · 우회 권장</span>
+        <p class="badge-desc">이미 같은 각도 영상이 넘칩니다. 다른 각도 줄을 보거나 카드 하단 <strong>‘이어지는 대상’</strong>으로 넘어갑니다.</p>
+      </div>
+
+      <div class="badge-card b-gray">
+        <div class="badge-head">
+          <span class="badge-name">⚪ 조용함</span>
+          <span class="badge-metric tag-gray">시간당 100 미만</span>
+        </div>
+        <span class="tag tag-gray" style="width:fit-content;">꼬꼬무 전용 · 후순위</span>
+        <p class="badge-desc">이번 주 시간당 조회 합이 100 미만인 칸입니다. 찾는 시청자가 적어 후순위로 둡니다.</p>
+      </div>
+    </div>
+
+    <div class="mindmap-panel">
+      <div>
+        <div style="font-size:13px;font-weight:800;color:var(--purple-text);margin-bottom:10px;display:flex;align-items:center;gap:6px;">
+          <span>🧭 꼬꼬무 마인드맵 시각 예시</span>
+          <span class="tag tag-purple">수요↑ × 경쟁 3개↓ 선점</span>
+        </div>
+        <div class="mindmap-diagram">
+          <div class="mm-center">
+            핵심 낱말
+            <span>오늘 급등 대상</span>
+          </div>
+          <div class="mm-arrow">➜</div>
+          <div class="mm-branches">
+            <div class="mm-node pick">
+              <span>🟢 후속 가지 A (숨은 비화)</span>
+              <span>시간당 1,800 · 2개</span>
+            </div>
+            <div class="mm-node second">
+              <span>🔵 후속 가지 B (비교·대결)</span>
+              <span>시간당 2,400 · 6개</span>
+            </div>
+            <div class="mm-node skip">
+              <span>⚪ 후속 가지 C (단순 요약)</span>
+              <span>시간당 3,100 · 19개</span>
+            </div>
+            <div class="mm-node skip">
+              <span>⚪ 후속 가지 D (지엽 이슈)</span>
+              <span>시간당 45 · 1개</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h3 style="margin:0 0 12px;font-size:17px;font-weight:850;">꼬꼬무 마인드맵 실전 3스텝</h3>
+        <ol class="step-list">
+          <li>
+            <span class="step-badge">1</span>
+            <div><strong>바깥 가지 탐색:</strong> 가운데 핵심 낱말에서 뻗은 가지 중 <strong>수요(이번 주 시간당 조회 합)는 크고, 경쟁(이번 주 쇼츠 수)은 3개 이하인 초록 칸(빈집)</strong>을 클릭합니다.</div>
+          </li>
+          <li>
+            <span class="step-badge">2</span>
+            <div><strong>우측 패널 검증:</strong> 오른쪽 상세 패널에 뜨는 수요·경쟁 수치와 기존 예시 영상을 열어 실제 경쟁 강도와 차별화 포인트를 확인합니다.</div>
+          </li>
+          <li>
+            <span class="step-badge">3</span>
+            <div><strong>파생 편 즉시 연결:</strong> 우측 사이드 패널이나 캔버스 좌하단 플로팅 바의 <strong><code>[⚡ 쇼츠]</code> / <code>[🎬 롱폼]</code></strong> 버튼을 눌러 선택한 가지·경로·예시 URL을 그대로 제작 준비 화면에 넘깁니다.</div>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: 쇼츠 vs 롱폼 선택 기준 비교표 -->
+  <section class="section" id="sec-compare">
+    <div class="section-head">
+      <div class="section-title-wrap">
+        <span class="sec-num">3</span>
+        <div>
+          <h2>쇼츠 (9:16) vs 롱폼 (16:9) 선택 기준 비교표</h2>
+          <p class="section-sub">같은 볼케이노맵이라도 쇼츠와 롱폼은 먼저 여는 탭과 합격 기준이 완전히 다릅니다</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th class="col-label">비교 항목</th>
+            <th class="col-shorts">🎬 쇼츠 (9:16)</th>
+            <th class="col-long">📽️ 롱폼 (16:9)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="row-label">1순위 탭</td>
+            <td class="cell-shorts">
+              <strong>트래픽 지도 (<code>#tr</code>)</strong><br>
+              <code>▲ 올라가는 중</code>(1.3배↑) + <code>🟢 빈집</code>(3개↓) 각도 최우선
+            </td>
+            <td class="cell-long">
+              <strong>롱폼 탭 (<code>#long</code>)</strong><br>
+              <code>작은 채널만(구독 10만↓) ON</code> + <code>평소 대비 순</code> 정렬
+            </td>
+          </tr>
+          <tr>
+            <td class="row-label">보조 탭</td>
+            <td class="cell-shorts">
+              • 뉴스·검색(<code>#kw</code>) <code>빈집</code> 3연작 (①무슨 일 ②왜 ③지금은)<br>
+              • 누운 영상(<code>#dead</code>) 쇼츠 필터
+            </td>
+            <td class="cell-long">
+              • 누운 영상(<code>#dead</code>) 롱폼 필터<br>
+              • 뉴스·검색(<code>#kw</code>) 카드 하단 <code>롱폼</code> 제목<br>
+              • 꼬꼬무 마인드맵 관련 가지 묶기
+            </td>
+          </tr>
+          <tr>
+            <td class="row-label">핵심 지표</td>
+            <td class="cell-shorts">
+              • <strong>당일 시의성</strong>과 즉각적인 궁금증<br>
+              • <strong>첫 3초 훅</strong>(시선 고정)<br>
+              • 합격선 목표: <strong>스와이프 생존 75%+</strong> · 시청 지속 90%+
+            </td>
+            <td class="cell-long">
+              • 채널 평소 대비 <strong>3배↑</strong> (이상적 구간 <strong>10~50배</strong>)<br>
+              • 시간당 조회수(VPH) <strong>400↑</strong><br>
+              • 썸네일 → 90초 콜드오픈 → 본편 순 기획
+            </td>
+          </tr>
+          <tr>
+            <td class="row-label">분량 · 자료 · 저작권</td>
+            <td class="cell-shorts">
+              • 단발 핵심 클립·물증으로 <strong>30~45초</strong> 구성 충분<br>
+              • 대본 1줄 = 물증 1컷 매칭, 동일 화면 반복 금지
+            </td>
+            <td class="cell-long">
+              • <strong>자료 길이 = 영상 길이</strong> (8~15분 채울 실물 자료·서사 필수)<br>
+              • <strong>배급사 허용표 사전 체크</strong> 필수 (디즈니 · 소니 · 국내 지상파/종편 · CJ 등 금지 영역 회피)
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SECTION 4: 제브 100점 정량 평가 계산기 & 실전 팁 -->
+  <section class="section" id="sec-jev">
+    <div class="section-head">
+      <div class="section-title-wrap">
+        <span class="sec-num">4</span>
+        <div>
+          <h2>최종 1위 확정 기준 — 제브(<code>jev-1.14.0</code>) 100점 계산기 &amp; 실전 팁</h2>
+          <p class="section-sub">후보가 여러 개일 때는 감이 아니라 4개 기준 100점 환산으로 최고점 1위부터 제작합니다</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="jev-grid">
+      <div class="card">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px;flex-wrap:wrap;">
+          <strong style="font-size:16px;">🧮 제브 100점 간편 합산 &amp; 후보 순위표</strong>
+          <span class="tag tag-purple">후킹30 · 물증30 · 스토리20 · 적합20</span>
+        </div>
+
+        <div class="calc-name-row">
+          <input class="calc-input" id="candName" type="text" placeholder="후보 소재명 입력 (예: 그림 1일차 vs 1000일차)">
+          <button class="btn btn-blue" id="addCandBtn" type="button">+ 후보 저장</button>
+          <button class="btn" id="resetCalcBtn" type="button">초기화</button>
+        </div>
+
+        <div class="calc-row">
+          <div class="calc-row-top">
+            <label class="calc-label" for="sHook">1. 후킹력 <span class="calc-hint">첫 3초·제목 클릭 유발 · 급등 추세</span></label>
+            <span class="calc-val"><span id="vHook">24</span> / 30</span>
+          </div>
+          <input id="sHook" type="range" min="0" max="30" value="24">
+        </div>
+
+        <div class="calc-row">
+          <div class="calc-row-top">
+            <label class="calc-label" for="sEvidence">2. 물증 · 시각자료 확보성 <span class="calc-hint">1:1 대조 클립·사진·문서 확보 가능</span></label>
+            <span class="calc-val"><span id="vEvidence">24</span> / 30</span>
+          </div>
+          <input id="sEvidence" type="range" min="0" max="30" value="24">
+        </div>
+
+        <div class="calc-row">
+          <div class="calc-row-top">
+            <label class="calc-label" for="sStory">3. 스토리 몰입도 <span class="calc-hint">반전·비교·기승전결 완결성</span></label>
+            <span class="calc-val"><span id="vStory">16</span> / 20</span>
+          </div>
+          <input id="sStory" type="range" min="0" max="20" value="16">
+        </div>
+
+        <div class="calc-row" style="margin-bottom:4px;">
+          <div class="calc-row-top">
+            <label class="calc-label" for="sPreset">4. 프리셋 적합성 <span class="calc-hint">내 채널 톤·포맷·저작권 안전성</span></label>
+            <span class="calc-val"><span id="vPreset">16</span> / 20</span>
+          </div>
+          <input id="sPreset" type="range" min="0" max="20" value="16">
+        </div>
+
+        <div class="score-box">
+          <div class="score-top">
+            <div class="score-total"><span id="totalScore" style="font-size:32px;color:var(--text);margin:0;">80</span><span>/ 100점</span></div>
+            <span class="tag tag-green" id="gradeBadge">A등급 · 제작 추천</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="scoreBar" style="width:80%;"></div>
+          </div>
+        </div>
+
+        <div id="candListWrap" style="display:none;margin-top:16px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+            <strong style="font-size:13.5px;color:var(--text-secondary);">저장된 후보 (점수 높은 순 자동 정렬)</strong>
+            <button class="btn" id="clearCandBtn" type="button" style="padding:4px 10px;font-size:12px;">목록 비우기</button>
+          </div>
+          <div class="cand-list" id="candList"></div>
+        </div>
+      </div>
+
+      <div class="tips-stack">
+        <div class="tip-card">
+          <h3>🔄 관점 비틀기 (복붙 방지)</h3>
+          <p>
+            이미 터진 소재라도 똑같은 요약으로 만들면 중복도 때문에 밀립니다.
+            <strong>반전(알고 보니) · 비교(1일차 vs 1000일차) · 숨은 이야기(아무도 몰랐던 디테일) · 순위(TOP 5)</strong>처럼 이번 주 먹힌 각도 공식으로 틀을 비틀어 진입합니다.
+          </p>
+        </div>
+
+        <div class="tip-card">
+          <h3>🕸️ 꼬꼬무 연속 파생 전략</h3>
+          <p>
+            1편이 반응이 오면 끝내지 말고, 볼케이노맵의 <strong>꼬꼬무 마인드맵</strong>과 뉴스·검색의 <strong>3연작(①무슨 일 ②왜 ③지금은)</strong>으로 후속 편을 연속 제작하면 채널 체류시간과 추천 연결 효율이 극대화됩니다.
+          </p>
+        </div>
+
+        <div class="tip-card">
+          <h3>🎯 1:1 물증 &amp; 앞단 완결 원칙</h3>
+          <p>
+            소재를 고를 때부터 <strong>실제 물증 화면(경기 장면·문서·사진·비교 컷)</strong>이 확보되는지 먼저 확인합니다. 스튜디오 아나운서·기자 브리핑으로 때워야 하는 소재는 물증 점수를 낮게 주고 과감히 제외합니다.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: 고른 소재 -> 원클릭 제작(v1.2.0) 3단계 흐름 -->
+  <section class="section" id="sec-oneclick">
+    <div class="section-head">
+      <div class="section-title-wrap">
+        <span class="sec-num">5</span>
+        <div>
+          <h2>고른 소재 → 원클릭 제작 (v1.2.0) 3단계 연결 흐름</h2>
+          <p class="section-sub">볼케이노맵에서 버튼 한 번으로 로컬 대시보드(<code>127.0.0.1:8791</code>) 프리셋 추천과 제작까지 즉시 이어집니다</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="flow-grid">
+      <div class="flow-card">
+        <span class="flow-num">STEP 1 · 제작 준비 열기</span>
+        <h3>카드 · 마인드맵 버튼 클릭</h3>
+        <p>
+          크롬 <code>volcanoai.io/map</code>의 카드 각도 줄(<code>#tr</code>·<code>#kw</code>·<code>#dead</code>·<code>#short</code>·<code>#long</code>)이나
+          꼬꼬무 마인드맵 우측 패널·좌하단 플로팅 바에서 <strong><code>[⚡ 쇼츠]</code></strong> 또는 <strong><code>[🎬 롱폼]</code></strong>을 클릭합니다.
+          즉시 실행되지 않고 대시보드 제작 준비 화면(<code>/dashboard?draft=...</code>)이 열립니다.
+        </p>
+      </div>
+
+      <div class="flow-card">
+        <span class="flow-num">STEP 2 · 442종 추천 &amp; 편집</span>
+        <h3>AI 추천 TOP 5 · 프롬프트 다듬기</h3>
+        <p>
+          총 <strong>442종</strong>(로컬 5 + 볼케이노 42 + 유라짱 395) 중 소재·각도·포맷에 맞는 <strong>AI 추천 TOP 5</strong>가 점수·근거와 함께 제시됩니다.
+          프리셋을 고르고 참고 URL 추가, 간편 추가 지시, 최종 프롬프트 원문까지 직접 수정할 수 있습니다.
+        </p>
+      </div>
+
+      <div class="flow-card">
+        <span class="flow-num">STEP 3 · 제작 시작 &amp; 관리</span>
+        <h3>실시간 배지 · 6개 탭 통합 관리</h3>
+        <p>
+          <strong><code>[🚀 이 설정으로 제작 시작]</code></strong>을 누르면 AGY 제작이 시작됩니다.
+          우하단 실시간 배지(<code>제작 중 N · 완료 M</code>)와 대시보드 6개 탭에서 진행 확인·중단·삭제(ORICO_SSD 완성본 무삭제 보장)까지 관리합니다.
+        </p>
+        <div class="tabs-preview">
+          <span class="mini-tab">전체</span>
+          <span class="mini-tab">제작 중</span>
+          <span class="mini-tab">완료</span>
+          <span class="mini-tab">⏹ 작업 중단</span>
+          <span class="mini-tab">⚠ 오류</span>
+          <span class="mini-tab">🗑 삭제</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="launch-bar">
+      <div class="launch-bar-text">
+        <strong>바로 실행하기</strong>
+        <span>볼케이노맵에서 빈집 소재를 고르고, 로컬 원클릭 대시보드 v1.2.0에서 442종 프리셋으로 바로 제작하세요.</span>
+      </div>
+      <div class="launch-bar-btns">
+        <a class="btn btn-primary" href="https://volcanoai.io/map" target="_blank" rel="noopener">🌋 볼케이노맵 열기 ↗</a>
+        <a class="btn btn-blue" href="http://127.0.0.1:8791/dashboard" target="_blank" rel="noopener">🖥️ 원클릭 대시보드 열기 ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6: 실전 소재 선정 체크리스트 -->
+  <section class="section" id="sec-check">
+    <div class="section-head">
+      <div class="section-title-wrap">
+        <span class="sec-num">6</span>
+        <div>
+          <h2>제작 버튼 누르기 전 실전 체크리스트</h2>
+          <p class="section-sub">체크 상태는 브라우저에 자동 저장됩니다 — 아래 항목을 확인하고 <code>[⚡ 쇼츠]</code> / <code>[🎬 롱폼]</code>을 누르세요</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="checklist-header">
+        <div>
+          <span class="check-progress-text" id="checkSummary">0 / 7 완료 (0%)</span>
+        </div>
+        <button class="btn" id="resetCheckBtn" type="button" style="padding:5px 11px;font-size:12.5px;">체크 초기화</button>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="checkBar" style="width:0%;"></div>
+      </div>
+
+      <div class="checklist-grid" id="checklistGrid">
+        <label class="check-item" data-key="c1">
+          <input type="checkbox">
+          <div>
+            <span class="check-item-title">① 추세가 <code>▲ 올라가는 중</code>(1.3배↑) 또는 검증된 누운 영상인가?</span>
+            <span class="check-item-sub">▼ 꺾이는 중(0.6배↓) 소재는 피하고 7일 그래프 우상향 확인</span>
+          </div>
+        </label>
+
+        <label class="check-item" data-key="c2">
+          <input type="checkbox">
+          <div>
+            <span class="check-item-title">② 경쟁 배지가 🟢 빈집(3개↓) 또는 🔵 들어갈 만함(4~9개)인가?</span>
+            <span class="check-item-sub">⚪ 붐빔(10개↑)이면 다른 각도나 꼬꼬무 파생 가지로 우회</span>
+          </div>
+        </label>
+
+        <label class="check-item" data-key="c3">
+          <input type="checkbox">
+          <div>
+            <span class="check-item-title">③ 이번 주 먹힌 각도 공식(반전·비교·숨은 이야기·TOP)으로 비틀었는가?</span>
+            <span class="check-item-sub">기존 영상 단순 복붙 방지 · 차별화 후킹 1줄 확정</span>
+          </div>
+        </label>
+
+        <label class="check-item" data-key="c4">
+          <input type="checkbox">
+          <div>
+            <span class="check-item-title">④ 대본 각 줄에 매칭할 1:1 실제 물증 화면을 확보할 수 있는가?</span>
+            <span class="check-item-sub">아나운서/기자 브리핑 때우기 금지 · 원천 클립/사진 확인</span>
+          </div>
+        </label>
+
+        <label class="check-item" data-key="c5">
+          <input type="checkbox">
+          <div>
+            <span class="check-item-title">⑤ <code>단정 금지·신고 주의</code> 배지 확인 &amp; 1차 사실만 사용했는가?</span>
+            <span class="check-item-sub">추측 단정·명예훼손·오보 표현 사전 차단</span>
+          </div>
+        </label>
+
+        <label class="check-item" data-key="c6">
+          <input type="checkbox">
+          <div>
+            <span class="check-item-title">⑥ [롱폼 추가] 자료 길이 = 영상 길이(8~15분) &amp; 배급사 허용표 통과인가?</span>
+            <span class="check-item-sub">디즈니·소니·국내 지상파/종편·CJ 등 저작권 금지 영역 제외</span>
+          </div>
+        </label>
+
+        <label class="check-item" data-key="c7">
+          <input type="checkbox">
+          <div>
+            <span class="check-item-title">⑦ 제브 100점 기준 1순위 후보 확정 &amp; 원클릭 대시보드 프리셋 확인 완료?</span>
+            <span class="check-item-sub">AI 추천 TOP 5 선택 → 프롬프트 최종 점검 후 제작 시작</span>
+          </div>
+        </label>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div><strong>작성 기준:</strong> 2026-12-08 · 볼케이노맵 공식 매뉴얼(30장) + 스위칭쇼츠 2기 정본 + 볼케이노맵 원클릭 v1.2.0 구축 실측 기준</div>
+    <div class="ref-list">
+      <span class="ref-pill">2026-12-05_볼케이노맵_매뉴얼_카톡공유용.html</span>
+      <span class="ref-pill">2026-12-06_볼케이노맵_쇼츠_롱폼_최적지시_가이드.html</span>
+      <span class="ref-pill">2026-12-06_볼케이노맵_롱폼_최적화_가이드.html</span>
+      <span class="ref-pill">볼케이노맵-원클릭-구축정본.md</span>
+      <span class="ref-pill">소재선정-점수화-표정리.md</span>
+      <span class="ref-pill">쇼츠대폭발 · 초보아자자 노하우</span>
+    </div>
+  </footer>
+
+</main>
+
+<script>
+(function() {
+  /* 1. Theme Toggle */
+  const root = document.documentElement;
+  const themeBtn = document.getElementById('themeToggle');
+  const savedTheme = localStorage.getItem('vmap_guide_theme');
+  if (savedTheme === 'dark') {
+    root.setAttribute('data-theme', 'dark');
+    themeBtn.textContent = '☀️';
+  }
+  themeBtn.addEventListener('click', function() {
+    const isDark = root.getAttribute('data-theme') === 'dark';
+    if (isDark) {
+      root.removeAttribute('data-theme');
+      localStorage.setItem('vmap_guide_theme', 'light');
+      themeBtn.textContent = '🌙';
+    } else {
+      root.setAttribute('data-theme', 'dark');
+      localStorage.setItem('vmap_guide_theme', 'dark');
+      themeBtn.textContent = '☀️';
+    }
+  });
+
+  /* 2. 5-Tab Filter */
+  const filterBtns = document.querySelectorAll('.tab-chip');
+  const tabCards = document.querySelectorAll('.map-tab-card');
+  filterBtns.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      const target = btn.getAttribute('data-filter');
+      filterBtns.forEach(function(b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      tabCards.forEach(function(card) {
+        const cardTab = card.getAttribute('data-tab');
+        if (target === 'all' || cardTab === target) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    });
+  });
+
+  /* 3. Jev 100-Point Calculator & Candidate Sorter */
+  const sliders = {
+    hook: document.getElementById('sHook'),
+    evidence: document.getElementById('sEvidence'),
+    story: document.getElementById('sStory'),
+    preset: document.getElementById('sPreset')
+  };
+  const vals = {
+    hook: document.getElementById('vHook'),
+    evidence: document.getElementById('vEvidence'),
+    story: document.getElementById('vStory'),
+    preset: document.getElementById('vPreset')
+  };
+  const totalScoreEl = document.getElementById('totalScore');
+  const scoreBarEl = document.getElementById('scoreBar');
+  const gradeBadgeEl = document.getElementById('gradeBadge');
+  const candNameEl = document.getElementById('candName');
+  const addCandBtn = document.getElementById('addCandBtn');
+  const resetCalcBtn = document.getElementById('resetCalcBtn');
+  const clearCandBtn = document.getElementById('clearCandBtn');
+  const candListWrap = document.getElementById('candListWrap');
+  const candListEl = document.getElementById('candList');
+
+  let candidates = [];
+  try {
+    candidates = JSON.parse(localStorage.getItem('vmap_jev_cands') || '[]');
+    if (!Array.isArray(candidates)) candidates = [];
+  } catch (e) {
+    candidates = [];
+  }
+
+  function updateScore() {
+    const h = Number(sliders.hook.value);
+    const ev = Number(sliders.evidence.value);
+    const st = Number(sliders.story.value);
+    const pr = Number(sliders.preset.value);
+    vals.hook.textContent = h;
+    vals.evidence.textContent = ev;
+    vals.story.textContent = st;
+    vals.preset.textContent = pr;
+
+    const total = h + ev + st + pr;
+    totalScoreEl.textContent = total;
+    scoreBarEl.style.width = total + '%';
+
+    gradeBadgeEl.className = 'tag';
+    if (total >= 85) {
+      gradeBadgeEl.classList.add('tag-green');
+      gradeBadgeEl.textContent = 'S등급 · 즉시 1순위 제작';
+    } else if (total >= 70) {
+      gradeBadgeEl.classList.add('tag-blue');
+      gradeBadgeEl.textContent = 'A등급 · 제작 추천';
+    } else if (total >= 55) {
+      gradeBadgeEl.classList.add('tag-amber');
+      gradeBadgeEl.textContent = 'B등급 · 각도 보완 필요';
+    } else {
+      gradeBadgeEl.classList.add('tag-gray');
+      gradeBadgeEl.textContent = '보류 · 다른 빈집 탐색';
+    }
+    return { h: h, ev: ev, st: st, pr: pr, total: total };
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function renderCandidates() {
+    if (!candidates.length) {
+      candListWrap.style.display = 'none';
+      candListEl.innerHTML = '';
+      return;
+    }
+    candidates.sort(function(a, b) { return b.total - a.total; });
+    candListWrap.style.display = 'block';
+    candListEl.innerHTML = candidates.map(function(c, idx) {
+      return (
+        '<div class="cand-item">' +
+          '<span class="cand-rank">#' + (idx + 1) + '</span>' +
+          '<div class="cand-title">' + escapeHtml(c.name) +
+            '<span class="cand-sub">후킹 ' + c.h + ' · 물증 ' + c.ev + ' · 스토리 ' + c.st + ' · 적합 ' + c.pr + '</span>' +
+          '</div>' +
+          '<span class="cand-score">' + c.total + '점</span>' +
+          '<button class="cand-del" data-idx="' + idx + '" type="button" title="삭제">✕</button>' +
+        '</div>'
+      );
+    }).join('');
+  }
+
+  Object.keys(sliders).forEach(function(k) {
+    sliders[k].addEventListener('input', updateScore);
+  });
+
+  addCandBtn.addEventListener('click', function() {
+    const s = updateScore();
+    const rawName = (candNameEl.value || '').trim();
+    const name = rawName || ('후보 소재 ' + (candidates.length + 1));
+    candidates.push({ name: name, h: s.h, ev: s.ev, st: s.st, pr: s.pr, total: s.total });
+    localStorage.setItem('vmap_jev_cands', JSON.stringify(candidates));
+    candNameEl.value = '';
+    renderCandidates();
+  });
+
+  candListEl.addEventListener('click', function(e) {
+    const del = e.target.closest('.cand-del');
+    if (!del) return;
+    const idx = Number(del.getAttribute('data-idx'));
+    candidates.splice(idx, 1);
+    localStorage.setItem('vmap_jev_cands', JSON.stringify(candidates));
+    renderCandidates();
+  });
+
+  resetCalcBtn.addEventListener('click', function() {
+    sliders.hook.value = 24;
+    sliders.evidence.value = 24;
+    sliders.story.value = 16;
+    sliders.preset.value = 16;
+    candNameEl.value = '';
+    updateScore();
+  });
+
+  clearCandBtn.addEventListener('click', function() {
+    candidates = [];
+    localStorage.removeItem('vmap_jev_cands');
+    renderCandidates();
+  });
+
+  updateScore();
+  renderCandidates();
+
+  /* 4. Interactive Checklist */
+  const checkItems = document.querySelectorAll('.check-item');
+  const checkSummary = document.getElementById('checkSummary');
+  const checkBar = document.getElementById('checkBar');
+  const resetCheckBtn = document.getElementById('resetCheckBtn');
+
+  let checkState = {};
+  try {
+    checkState = JSON.parse(localStorage.getItem('vmap_guide_checks') || '{}');
+  } catch (e) {
+    checkState = {};
+  }
+
+  function updateChecklistUI() {
+    let done = 0;
+    checkItems.forEach(function(item) {
+      const key = item.getAttribute('data-key');
+      const cb = item.querySelector('input[type="checkbox"]');
+      const checked = Boolean(checkState[key]);
+      cb.checked = checked;
+      item.classList.toggle('checked', checked);
+      if (checked) done += 1;
+    });
+    const total = checkItems.length;
+    const pct = Math.round((done / total) * 100);
+    checkSummary.textContent = done + ' / ' + total + ' 완료 (' + pct + '%)';
+    checkBar.style.width = pct + '%';
+  }
+
+  checkItems.forEach(function(item) {
+    const key = item.getAttribute('data-key');
+    const cb = item.querySelector('input[type="checkbox"]');
+    cb.addEventListener('change', function() {
+      checkState[key] = cb.checked;
+      localStorage.setItem('vmap_guide_checks', JSON.stringify(checkState));
+      updateChecklistUI();
+    });
+  });
+
+  resetCheckBtn.addEventListener('click', function() {
+    checkState = {};
+    localStorage.removeItem('vmap_guide_checks');
+    updateChecklistUI();
+  });
+
+  updateChecklistUI();
+})();
+</script>
+</body>
+</html>
