@@ -2049,15 +2049,29 @@
   }
 
   /* Theme */
+  function readSavedTheme() {
+    try {
+      return window.localStorage ? window.localStorage.getItem("vmap_inmul_theme") : null;
+    } catch (err) {
+      console.warn("테마 설정 읽기 불가(프라이빗 모드 등):", err);
+      return null;
+    }
+  }
+
   function applyTheme(theme) {
     document.documentElement.setAttribute("data-theme", theme);
     themeToggle.textContent = theme === "dark" ? "☀️" : "🌙";
-    try { localStorage.setItem("vmap_inmul_theme", theme); } catch (e) {}
+    try {
+      if (window.localStorage) {
+        window.localStorage.setItem("vmap_inmul_theme", theme);
+      }
+    } catch (err) {
+      console.warn("테마 설정 저장 불가(프라이빗 모드 등):", err);
+    }
   }
 
   (function initTheme() {
-    let saved = null;
-    try { saved = localStorage.getItem("vmap_inmul_theme"); } catch (e) {}
+    const saved = readSavedTheme();
     if (saved === "dark" || saved === "light") {
       applyTheme(saved);
     } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
